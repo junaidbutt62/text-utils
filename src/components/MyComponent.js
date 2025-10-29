@@ -6,7 +6,7 @@ function SimpleDataFetch() {
   useEffect(() => {
     // Define an async function and call it immediately
     const fetchData = async () => {
-      const response = await fetch('https://jsonplaceholder.typicode.com/posts');
+      const response = await fetch('');
       const result = await response.json();
       setData(result);
     };
