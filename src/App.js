@@ -1,13 +1,15 @@
-import React from 'react';
-import WithLoader from './components/WithLoader';
-import Users from './components/Users';
-
-const UsersWithLoader = WithLoader(Users);
+import React, { useState } from 'react';
+import SimpleDataFetch from './components/MyComponent';
 
 export default function App() {
+  const [Count, setCount] = useState(0);
+
   return (
     <div>
-      <UsersWithLoader />
+      <p>you have clicked {Count} times</p>
+      <button onClick={()=>setCount(Count+1)}>increament</button>
+
+      <SimpleDataFetch />
     </div>
   );
 }
