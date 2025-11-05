@@ -1,6 +1,5 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
-import LoginBtn from './LoginBtn';
 
 export default function LogoutBtn() {
   const navigate = useNavigate();

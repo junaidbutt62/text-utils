@@ -1,60 +1,45 @@
-import React from 'react';
-import SimpleDataFetch from './components/MyComponent';
-import LogoutBtn from './components/LogoutBtn';
-import LoginBtn from './components/LoginBtn';
-import {createBrowserRouter, RouterProvider} from 'react-router-dom';
-import Navbar from './components/Navbar';
-import ParamComp from './components/ParamComp';
-const router=createBrowserRouter([
-  {
-    path:'/',
-    element: (
-    <div>
-      <Navbar/>
-      <SimpleDataFetch/>
-    </div>)
-  },
-  {
-  path: '/login',
-  element: (
-    <div>
-      <Navbar />
-      <LoginBtn />
-    </div>
-  ),
-},
-{
-  path: '/logout',
-  element: (
-    <div>
-      <Navbar />
-      <LogoutBtn />
-    </div>
-  ),
-},
-{
-  path: '/student/:id',
-  element: (
-    <div>
-      <Navbar />
-      <ParamComp />
-    </div>
-  ),
-}
-
-]
-);
+import React, { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { decrement, increment, incrementByAmount, reset } from './features/counter/counterSlice';
 
 export default function App() {
-  // const [Count, setCount] = useState(0);
+  const [amount, setamount]= useState(0)
+  const count = useSelector((state)=>state.counter.value);
+  const dispatch = useDispatch();
 
+  function handleincreamentclick() {
+    dispatch(increment());
+  }
+
+  function handledecreamentclick() {
+    dispatch(decrement());
+  }
+  function handleresetclick() {
+    dispatch(reset());
+  }
+  function handlepayloadclick() {
+    dispatch(incrementByAmount(amount));
+  }
   return (
     <div>
-      {/* <p>you have clicked {Count} times</p>
-      <button onClick={()=>setCount(Count+1)}>increament</button>
-      <SimpleDataFetch /> */}
-
-      <RouterProvider router={router}/>
-    </div>
+     <button onClick={handleincreamentclick}>
+      +
+     </button>
+     <p>
+      count:  {count}
+     </p>
+     <button onClick={handledecreamentclick}>
+      -
+     </button>
+     <br/>
+     <br/>
+     <button onClick={handleresetclick}>
+      reset
+     </button>
+     <br/>
+     <br/>
+    <input type='number' onChange={(e)=>setamount(e.target.value)} />
+    <button onClick={handlepayloadclick}>increment By Amount</button>
+    </div> 
   );
 }
