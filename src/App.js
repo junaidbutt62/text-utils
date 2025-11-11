@@ -1,23 +1,26 @@
 import React, { useEffect, useState } from 'react';
-import getUsers from './api/userAPI';
-import PostCard from './components/postCard';
+import { getRandomUser } from './api/userAPI';
 import "./App.css";
+import UserCard from './components/userCard';
 
 export default function App() {
 
-const [usersdata, setdata]= useState(null)
+const [randomuser, setuser]= useState(null);
 
  useEffect(()=>{
-
-  getUsers().then((users)=>setdata(users))
+  getRandomUser().then((users)=>setuser(users.results[0]))
  },[]
 )
+ const refresh = ()=> {
+   getRandomUser().then((users)=>setuser(users.results[0]))
+ }
+
   return (
     <>
       {
-      usersdata ? usersdata.map((e)=> <PostCard title={e.name} body={e.email} /> ) : <p>no data found</p>
-      
+        randomuser && <UserCard data={randomuser} />
       }
+      <button onClick={refresh} className='btn btn-success '>update user</button>
     </>
   );
 }
