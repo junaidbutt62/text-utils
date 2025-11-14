@@ -6,7 +6,7 @@ export default function App() {
   const [userdata, setuserdata] = useState([])
   const [iserror, setiserror]=useState("")
 useEffect(()=>{
-  axios.get("https://jsonplaceholder.typicode.com/uses")
+  axios.get("https://jsonplaceholder.typicode.com/users")
   .then((res)=>setuserdata(res.data))
   .catch((error)=>setiserror(error.message))
 }, [])
