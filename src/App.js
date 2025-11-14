@@ -1,19 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import axios from './axios';
 
 
 export default function App() {
   const [userdata, setuserdata] = useState([])
   const [iserror, setiserror] = useState("")
-  // useEffect(()=>{
-  //   axios.get("https://jsonplaceholder.typicode.com/users")
-  //   .then((res)=>setuserdata(res.data))
-  //   .catch((error)=>setiserror(error.message))
-  // }, [])
+  // const API = "https://jsonplaceholder.typicode.com"
 
   const getapidata = async () => {
     try {
-      const res = await axios.get("https://jsonplaceholder.typicode.com/users");
+      const res = await axios.get("/users");
       setuserdata(res.data);
     }
    catch (error) {
