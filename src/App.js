@@ -1,45 +1,42 @@
-import React, { useEffect, useState } from 'react';
-import axios from './axios';
-
+import { data } from "autoprefixer";
+import react from "react";
+import { useForm } from 'react-hook-form';
 
 export default function App() {
-  const [userdata, setuserdata] = useState([])
-  const [iserror, setiserror] = useState("")
-  // const API = "https://jsonplaceholder.typicode.com"
 
-  const getapidata = async () => {
-    try {
-      const res = await axios.get("/users");
-      setuserdata(res.data);
-    }
-   catch (error) {
-    setiserror(error.message)
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm()
+
+  function onSubmit(data) {
+    console.log("data submitted", data)
   }
-}
-
-  useEffect(() => {
-    getapidata();
-  }, [])
 
   return (
-    <div className='main-body '>
-      <h1 className='pt-4 text-center text-2xl text-blue-900'>Axios</h1>
-      <h1 className='pb-4 text-center text-2xl text-blue-900' >fetching api data through axios</h1>
-      {iserror != "" && <h2 className='text-center'>⚠️ {iserror}</h2>}
-      <div className='container flex flex-wrap'>
-        {
-          userdata.map((users) => {
-            const { id, name, email, address } = users;
-            return <div className='card p-4 w-1/4 ' key={id}>
-              <p className='text-xl text-blue-900'>{name}</p>
-              <p>{email}</p>
-              <p>{address.suite},{address.street}, {address.city}</p>
-              <p>{ }</p>
-              <p>{ }</p>
-            </div>
-          })
-        }
+    <>
+      <div className="container">
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <div>
+            <label>First name:  </label>
+            <input className="border-2 border" {...register('firstname',{required:true , maxLength:12, minLength:3})} />
+          </div>
+          <br />
+          <div>
+            <label>Middle name:  </label>
+            <input className="border-2 border"{...register('middlename',{required:true , maxLength:12, minLength:3})} />
+          </div>
+          <br />
+          <div>
+            <label>Last name:  </label>
+            <input className="border-2 border"{...register('lastname',{required:true , maxLength:12, minLength:3,  pattern: /^[A-Za-z]+$/i })} />
+          </div>
+          <br />
+          <input type="submit" className=" bg-blue-900 border border-2 p-2 text-white rounded-md " />
+        </form>
       </div>
-    </div>
+    </>
   );
 }
